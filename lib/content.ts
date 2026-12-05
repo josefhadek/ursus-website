@@ -193,7 +193,7 @@ export const conditions = [
   },
   {
     title: 'Cena',
-    big: 'cca 4 500 Kč',
+    big: '5 200 Kč',
     text: 'Účastnický poplatek je nevratný, v případě nemoci se domluvíme individuálně.',
   },
 ]
