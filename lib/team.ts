@@ -1,5 +1,5 @@
 // Tým Ursu 2027 – převzato z ursus.skauting.cz/tym-ursu (listopad 2026).
-// Abe, Matylda, Kámen, Pepa, Ilča a Petarda: nové medailonky z Notionu Ursu (Web Medailonky instruktorů).
+// Abe, Matylda, Kámen, Pepa, Ilča, Petarda a Kočička: nové medailonky z Notionu Ursu (Web Medailonky instruktorů).
 // Odstavce v popisu odděluj pomocí <br>.
 
 export type TeamMember = { name: string; nickname: string; role?: string; description?: string; image: string }
@@ -67,6 +67,13 @@ export const teamMembers: TeamMember[] = [
     description:
       'Petarda je z Klobúk u Brna, což je takové velké maloměsto u Hodonína. V tamním středisku dělá zástupca vedúcího střediska, což je pro něho role nová, takže se na kurzu bude učit společně s vama. Už pátým rokem se snaží neco naučit aj na právech v Olomócu.<br>Rád sa zasměje, pokecá o čemkoliv, chodí na vandry, paří na kompu, kouká na seriály, chodí za kulturou, bývá s kamošama a hraje frisbee či spikeball. Občas má krátkozraké herecké tendence, keré sa obzvlášť na Ursu projevujú tak, že hraje v těch fest trapných scénkách.',
     image: '/images/petarda.webp',
+  },
+  {
+    name: 'Jan Krym',
+    nickname: 'Kočička',
+    description:
+      'Kočička je původem sucháč, ale nakonec se rozhodl pro modrý kroj (:D). Oddíl vodních skautů Hippocampus, jehož je členem a podílí se na jeho vedení, je aktivní na Kladně – městě bez jakékoliv řeky či větší vodní plochy. Mimo oddíl se ve skautu zapojuje do pořádání akcí a nově je součástí týmu Ursu.<br>Pokud se zrovna skautu nevěnuje, trénuje plavání nebo pracuje. Volné chvíle rád tráví se svými kamarády nebo sám v podstatě kdekoliv. Nepohrdne šálkem dobré kávy a miluje sladké, teplo a hudbu.',
+    image: '/images/kocicka.webp',
   },
 ]
 
