@@ -140,9 +140,15 @@ export function About() {
             <article key={p.title}>
               <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-pisek">
                 <Image src={p.image} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover" />
+                {/* Název jako štítek přes fotku – stejný styl jako štítek v úvodu, jen písmem TheMix */}
+                <h4 className="absolute bottom-4 left-4 right-4 text-xl font-bold leading-[1.55] md:text-[1.35rem]">
+                  <mark className="hl hl-heading bg-palena text-bila">
+                    <Lily className="mr-[0.3em] inline-block h-[0.8em] w-auto -translate-y-[0.08em]" />
+                    {p.title}
+                  </mark>
+                </h4>
               </div>
-              <h4 className="mt-5 text-2xl font-bold text-kakao">{p.title}</h4>
-              <p className="mt-2 text-kakao-muted leading-relaxed">{p.text}</p>
+              <p className="mt-4 text-kakao-muted leading-relaxed">{p.text}</p>
             </article>
           ))}
         </div>
