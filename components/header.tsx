@@ -34,7 +34,7 @@ export function Header({ base = '' }: { base?: string }) {
 
         <nav className="hidden lg:flex items-center gap-7" aria-label="Hlavní navigace">
           {nav.map((item) => (
-            <Link key={item.href} href={`${base}${item.href}`} className="text-[15px] text-kakao hover:text-palena transition-colors">
+            <Link key={item.href} href={`${base}${item.href}`} className="text-base font-bold text-kakao hover:text-palena transition-colors">
               {item.label}
             </Link>
           ))}
