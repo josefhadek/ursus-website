@@ -29,12 +29,12 @@ export function Header({ base = '' }: { base?: string }) {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link href={base || '#'} className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
           <Image src="/logo/ursus-zakladni.webp" alt="" width={40} height={40} priority className="h-10 w-10" />
-          <span className="font-heading text-2xl font-bold tracking-[0.06em] text-palena">VLK Ursus</span>
+          <span className="font-heading text-2xl font-bold tracking-[0.06em] text-kakao">VLK Ursus</span>
         </Link>
 
         <nav className="hidden lg:flex items-center gap-7" aria-label="Hlavní navigace">
           {nav.map((item) => (
-            <Link key={item.href} href={`${base}${item.href}`} className="text-[15px] text-kakao hover:text-palena transition-colors">
+            <Link key={item.href} href={`${base}${item.href}`} className="text-base font-bold text-kakao hover:text-palena transition-colors">
               {item.label}
             </Link>
           ))}

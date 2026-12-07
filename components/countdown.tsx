@@ -21,8 +21,8 @@ function Circles() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0">
       <Blob name="b7" className="absolute -right-24 -top-28 hidden w-80 text-okr md:block" rotate={-14} />
-      <Blob name="b105" className="absolute -bottom-24 right-36 hidden w-64 text-serik md:block" rotate={10} />
-      <Blob name="b130" className="absolute bottom-10 right-14 hidden w-20 text-terakota md:block" rotate={-6} />
+      <Blob name="b105" className="absolute -bottom-24 right-36 hidden w-64 text-serik lg:block" rotate={10} />
+      <Blob name="b130" className="absolute bottom-12 right-5 hidden w-20 text-terakota md:block" rotate={-6} />
       <Blob name="b32" className="absolute -bottom-12 -right-10 w-32 text-okr md:hidden" rotate={-10} />
       <Blob name="b130" className="absolute -bottom-6 right-16 w-14 text-terakota md:hidden" rotate={8} />
     </div>

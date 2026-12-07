@@ -102,6 +102,9 @@ export function CountdownSection() {
 }
 
 /* ---------- O KURZU + PILÍŘE ---------- */
+// Štítky pilířů: dvojice barev ze zvýrazňovacích variant od Hadky (střídá se světlá a tmavá).
+const pillarLabel = ['bg-okr text-kakao', 'bg-serik-tmavy text-bila', 'bg-maslova text-kakao', 'bg-terakota text-bila']
+
 export function About() {
   return (
     <section id="o-kurzu" className="bg-bila py-20 md:py-28">
@@ -136,13 +139,16 @@ export function About() {
       <div className={`${wrap} mt-20`}>
         <h3 className={h3}>Jaký je Ursus?</h3>
         <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-          {pillars.map((p) => (
+          {pillars.map((p, i) => (
             <article key={p.title}>
               <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-pisek">
                 <Image src={p.image} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover" />
+                {/* Název jako štítek přes fotku – Hadčiny varianty zvýraznění, písmem TheMix, každý pilíř jinou barvou */}
+                <h4 className="absolute bottom-4 left-4 right-4 text-xl font-bold leading-[1.55] md:text-[1.35rem]">
+                  <mark className={`hl hl-heading ${pillarLabel[i % pillarLabel.length]}`}>{p.title}</mark>
+                </h4>
               </div>
-              <h4 className="mt-5 text-2xl font-bold text-kakao">{p.title}</h4>
-              <p className="mt-2 text-kakao-muted leading-relaxed">{p.text}</p>
+              <p className="mt-4 text-kakao-muted leading-relaxed">{p.text}</p>
             </article>
           ))}
         </div>
@@ -233,7 +239,7 @@ const dateDot = ['bg-okr', 'bg-serik-tmavy', 'bg-terakota']
 const price = conditions.find((c) => 'big' in c && c.big) as { title: string; big: string; text: string } | undefined
 const otherConditions = conditions.filter((c) => c !== price)
 type ConditionItem = { title: string; text: string; link?: { href: string; label: string } }
-// Pořadí: nejdřív kdo se může přihlásit, hned za tím varování o časové náročnosti. Obě jsou rozbalené.
+// Pořadí: nejdřív kdo se může přihlásit (rozbalené), hned za tím varování o časové náročnosti.
 const [whoCanApply, ...restConditions] = otherConditions as ConditionItem[]
 const timeWarning = 'Pozor na časovou náročnost'
 const conditionItems: ConditionItem[] = [whoCanApply, { title: timeWarning, text: dates.warning }, ...restConditions]
@@ -278,7 +284,7 @@ export function Dates() {
 
         <div className="mt-14 divide-y divide-pisek border-y border-pisek">
           {conditionItems.map((c, i) => (
-            <details key={c.title} className="group py-5" open={i < 2}>
+            <details key={c.title} className="group py-5" open={i === 0}>
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-xl font-bold text-kakao">
                 {c.title}
                 <ChevronDown className="h-5 w-5 shrink-0 text-palena transition-transform group-open:rotate-180" aria-hidden />
