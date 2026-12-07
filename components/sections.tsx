@@ -102,6 +102,9 @@ export function CountdownSection() {
 }
 
 /* ---------- O KURZU + PILÍŘE ---------- */
+// Štítky pilířů: dvojice barev ze zvýrazňovacích variant od Hadky (střídá se světlá a tmavá).
+const pillarLabel = ['bg-okr text-kakao', 'bg-serik-tmavy text-bila', 'bg-maslova text-kakao', 'bg-kakao text-maslova']
+
 export function About() {
   return (
     <section id="o-kurzu" className="bg-bila py-20 md:py-28">
@@ -136,16 +139,13 @@ export function About() {
       <div className={`${wrap} mt-20`}>
         <h3 className={h3}>Jaký je Ursus?</h3>
         <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-          {pillars.map((p) => (
+          {pillars.map((p, i) => (
             <article key={p.title}>
               <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-pisek">
                 <Image src={p.image} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover" />
-                {/* Název jako štítek přes fotku – stejný styl jako štítek v úvodu, jen písmem TheMix */}
+                {/* Název jako štítek přes fotku – Hadčiny varianty zvýraznění, písmem TheMix, každý pilíř jinou barvou */}
                 <h4 className="absolute bottom-4 left-4 right-4 text-xl font-bold leading-[1.55] md:text-[1.35rem]">
-                  <mark className="hl hl-heading bg-palena text-bila">
-                    <Lily className="mr-[0.3em] inline-block h-[0.8em] w-auto -translate-y-[0.08em]" />
-                    {p.title}
-                  </mark>
+                  <mark className={`hl hl-heading ${pillarLabel[i % pillarLabel.length]}`}>{p.title}</mark>
                 </h4>
               </div>
               <p className="mt-4 text-kakao-muted leading-relaxed">{p.text}</p>
