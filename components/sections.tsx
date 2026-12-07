@@ -103,7 +103,7 @@ export function CountdownSection() {
 
 /* ---------- O KURZU + PILÍŘE ---------- */
 // Štítky pilířů: dvojice barev ze zvýrazňovacích variant od Hadky (střídá se světlá a tmavá).
-const pillarLabel = ['bg-okr text-kakao', 'bg-serik-tmavy text-bila', 'bg-maslova text-kakao', 'bg-kakao text-maslova']
+const pillarLabel = ['bg-okr text-kakao', 'bg-serik-tmavy text-bila', 'bg-maslova text-kakao', 'bg-terakota text-bila']
 
 export function About() {
   return (
